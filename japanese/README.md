@@ -85,6 +85,10 @@ pasting the words again resumes their progress.
 The kanji font (Settings) is loaded from Google Fonts; after it loads the app requests every
 character in its content once so the service worker caches all needed font slices for offline use.
 
+## Verbs tab
+
+`verbs.js` is a grammar reference for verb forms: the three groups, tenses (plain/polite, past/non-past, ている), ます, ない, た, て, ている, たい, potential, volitional, passive, causative, and permission/obligation patterns. Every table cell is generated from the conjugation rules in that file (godan vowel rows, て-form sound changes, する/来る), so adding an example verb means adding one line to `VERBS`.
+
 ## Schema
 
 ```
