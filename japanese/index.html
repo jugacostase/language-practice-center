@@ -44,10 +44,11 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,Segoe UI,sans-serif;}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-header h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.01em}
+header{display:flex;align-items:center;gap:8px 12px;margin-bottom:16px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.01em;white-space:nowrap}
 header h1 span{color:var(--accent);font-family:var(--jp)}
-nav{margin-left:auto;display:flex;gap:4px}
+header h1 .srs{color:inherit;font-family:inherit}
+nav{margin-left:auto;display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 nav button{background:none;border:1px solid transparent;border-radius:8px;padding:6px 10px;color:var(--muted)}
 nav button.on{border-color:var(--line);background:var(--panel);color:var(--ink)}
 .sync{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap}
@@ -195,6 +196,55 @@ textarea.cl-text{font-family:"Noto Sans JP",system-ui,sans-serif;font-size:15px;
 .fontpick button.on{border-color:var(--primary)}
 .fontpick .s{display:block;font-size:34px;line-height:1.3}
 .fontpick small{color:var(--muted);font-size:12px}
+/* verbs guide */
+.vnav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.vnav::-webkit-scrollbar{display:none}
+.vnav button,.vchips button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted);white-space:nowrap}
+.vnav button.on,.vchips button.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:600}
+.vchips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.vchips button{font-family:var(--jp);font-size:15px}
+.vchips.vgrp button{font-family:inherit;font-size:13px}
+.vhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vhead h2{margin:0;font-size:19px}
+.vjp{font-family:var(--jp);color:var(--accent);font-size:17px}
+.vwhat{font-size:15px;line-height:1.6;margin:10px 0}
+.vrules{background:color-mix(in srgb,var(--new) 9%,transparent);border-radius:12px;padding:10px 14px;margin:12px 0}
+.vrules h3,.vnotes h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.vrules dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px;line-height:1.5}
+.vrules dt{font-weight:600;white-space:nowrap}
+.vrules dd{margin:0}
+.vrules b,.vwhat b{color:var(--accent)}
+.vnotes{border-top:1px dashed var(--line);margin-top:18px;padding-top:12px}
+.vnotes ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+.vtwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 14px;border:1px solid var(--line);border-radius:12px}
+.vtable{border-collapse:collapse;width:100%;font-size:13px}
+.vtable th,.vtable td{padding:7px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.vtable thead th{border-top:none;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--line) 35%,var(--panel))}
+.vtable tbody th{position:sticky;left:0;background:var(--panel);z-index:1;font-weight:400;box-shadow:1px 0 0 var(--line)}
+.vtable thead th:first-child{position:sticky;left:0;z-index:2}
+.vj{display:block;font-family:var(--jp);font-weight:var(--jpw);font-size:19px;white-space:nowrap;cursor:pointer;line-height:1.3}
+.vr{display:block;font-family:"Noto Sans JP",sans-serif;font-size:11px;color:var(--muted);white-space:nowrap}
+.ve{display:block;font-size:12px;color:var(--muted);margin-top:2px;min-width:7em}
+td.ve{display:table-cell}
+.vsep td{background:color-mix(in srgb,var(--new) 10%,transparent);font-size:12px;font-weight:600;color:var(--new);padding:4px 10px;font-family:"Noto Sans JP",sans-serif}
+.vtable tr.vexc th,.vtable tr.vexc td{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.vgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.vgcard{border:1px solid var(--line);border-radius:12px;padding:12px}
+.vgcard h3{margin:0 0 6px;font-size:15px}
+.vgcard p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.vexs{display:flex;flex-wrap:wrap;gap:8px}
+.vex{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--panel)}
+.vex .ve{min-width:0}
+.vrows td{text-align:center}
+.vrows .vj{font-size:21px}
+.vrows td.vu{background:color-mix(in srgb,var(--new) 10%,transparent)}
+.vsub{font-size:13px;color:var(--muted);margin:10px 0 6px}
+.vone .vh{font-size:12px;color:var(--muted);white-space:nowrap}
+.vone .vsep .linkbtn{color:var(--new);font-weight:600;font-size:12px}
+.vtip{text-align:center;margin:14px 0 0}
+@media (max-width:430px){header h1 .srs{display:none}}
+@media (max-width:360px){header h1{font-size:18px} nav button{padding:5px 3px!important;font-size:13px!important}}
+@media (max-width:400px){nav{gap:0} nav button{padding:6px 4px;font-size:13.5px} .vj{font-size:17px} .vtable th,.vtable td{padding:6px 8px}}
 @media (max-width:560px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .kanji-big{font-size:104px}
@@ -208,11 +258,12 @@ textarea.cl-text{font-family:"Noto Sans JP",system-ui,sans-serif;font-size:15px;
 <body>
 <div class="wrap">
   <header>
-    <h1><span>漢字</span> SRS</h1>
+    <h1><span>漢字</span><span class="srs"> SRS</span></h1>
     <span class="sync" id="sync">Saved on this device</span>
     <nav>
       <button data-view="home" class="on">Decks</button>
       <button data-view="class">Class</button>
+      <button data-view="verbs">Verbs</button>
       <button data-view="browse">Browse</button>
       <button data-view="settings">Settings</button>
     </nav>
@@ -222,6 +273,7 @@ textarea.cl-text{font-family:"Noto Sans JP",system-ui,sans-serif;font-size:15px;
 <div id="modal-root"></div>
 
 <script src="kanji-dict.js"></script>
+<script src="verbs.js"></script>
 <script>
 /* ============================== DATA ==============================
    kanji | meaning | on'yomi | kun'yomi | examples (word:reading:meaning;...)
@@ -1042,7 +1094,7 @@ function go(v) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === v || (v === "study" && b.dataset.view === "home")));
   render();
 }
-function render() { ({ home: renderHome, study: renderStudy, class: renderClass, browse: renderBrowse, settings: renderSettings })[view](); }
+function render() { ({ home: renderHome, study: renderStudy, class: renderClass, verbs: () => renderVerbs(main, { esc, speak }), browse: renderBrowse, settings: renderSettings })[view](); }
 
 function streak() {
   let s = 0, d = today(); if (!state.history[d]) d--;
